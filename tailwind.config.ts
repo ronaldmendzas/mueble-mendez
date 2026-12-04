@@ -19,7 +19,8 @@ const config: Config = {
         wa: "#25d366",
       },
       fontFamily: {
-        display: ["Georgia", "Times New Roman", "serif"],
+        display: ["var(--font-display)", "Fraunces", "Georgia", "serif"],
+        body: ["var(--font-body)", "Alegreya", "Georgia", "serif"],
         sans: [
           "system-ui",
           "-apple-system",
