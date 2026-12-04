@@ -4,7 +4,7 @@ Sitio web **catálogo** de una mueblería artesanal de **madera de pino**, con e
 
 ## Estado
 
-Sprint 00 (setup) y Sprint 01 (fundación de diseño) completados: estilos rústicos de pino, navegación móvil, botón flotante de WhatsApp y layout base. El catálogo y los datos reales vienen en los siguientes sprints.
+Sprints 00, 01 y 01b completados: fondo de madera de pino a pantalla completa, estilo minimalista, tipografía local (DM Serif Display + Manrope), navegación móvil y botón flotante de WhatsApp. El catálogo y los datos reales vienen en los siguientes sprints.
 
 ## Flujo
 
