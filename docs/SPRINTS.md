@@ -49,7 +49,7 @@ Ejemplo: `feat(catalogo): agregar filtro por acabado`.
 - Entregables: deps instaladas, estructura de carpetas, docs base, `AGENTS.md`, skills de opencode.
 - Rama: `sprint/00-setup`.
 
-### Sprint 01 — Fundación de diseño (v0.2.0)
+### Sprint 01 — Fundación de diseño ✅ (v0.2.0)
 - Objetivo: base visual y de navegación reutilizable.
 - Entregables: tokens de diseño, `globals.css` con texturas de pino, `layout.tsx`, header, bottom nav móvil, botón WhatsApp flotante, utilidades de WhatsApp, `TiltCard`, `Reveal`.
 - Criterios: se ve rústico en 360 px y escritorio; WhatsApp flotante no tapa contenido.

@@ -4,7 +4,7 @@ Sitio web **catálogo** de una mueblería artesanal de **madera de pino**, con e
 
 ## Estado
 
-Terreno preparado: dependencias instaladas, estructura y documentación creadas. **Aún no hay código de la aplicación.**
+Sprint 00 (setup) y Sprint 01 (fundación de diseño) completados: estilos rústicos de pino, navegación móvil, botón flotante de WhatsApp y layout base. El catálogo y los datos reales vienen en los siguientes sprints.
 
 ## Flujo
 
