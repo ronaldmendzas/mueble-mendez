@@ -55,6 +55,12 @@ Ejemplo: `feat(catalogo): agregar filtro por acabado`.
 - Criterios: se ve rústico en 360 px y escritorio; WhatsApp flotante no tapa contenido.
 - Rama: `sprint/01-fundacion`.
 
+### Sprint 01b — Revisión de estilo minimalista ✅ (v0.2.1)
+- Objetivo: corregir el estilo a un look **minimalista** con **fondo de pino a pantalla completa**.
+- Entregables: textura real de madera de pino, fuentes locales **DM Serif Display + Manrope**, header/nav mínimos, hero limpio.
+- Criterios: fondo de madera en toda la página; sin desbordes en 390 px; tipografía con carácter.
+- Rama: `sprint/01b-estilo-rustico`.
+
 ### Sprint 02 — Inicio (v0.3.0)
 - Objetivo: landing que presente la marca y lleve al catálogo.
 - Entregables: hero con parallax, grid de categorías, destacados, franja de acabados, pie de página.
