@@ -4,10 +4,13 @@
 
 | Archivo | Uso | Licencia | Fuente |
 | --- | --- | --- | --- |
-| `public/images/textures/pine-wood.jpg` | Fondo de madera de pino, header y botones | **CC0** (dominio público) | Wikimedia Commons — "Pressed pine wood grain and texture close up" (Kurt Kaiser) |
-| `public/images/textures/pine-forest.jpg` | Hero (bosque de pinos con luz) | **Dominio público** | Wikimedia Commons — "SUNLIGHT ON YOUNG PINE - NARA - 542931" |
+| `pine-planks.jpg` | **Fondo principal** (pino claro con vetas y nudos) | Proporcionada por el cliente | `Desktop\madera pino` |
+| `pine-forest.jpg` | Banda "Del bosque" (pinorral con luz) | **Dominio público** | Wikimedia Commons — "SUNLIGHT ON YOUNG PINE - NARA - 542931" |
+| `pine-fence.jpg` | Textura rústica de pino (recurso) | **Dominio público** | Wikimedia Commons — "Pine plank fence 2019 G1" |
+| `pine-forest-2.jpg` / `pine-forest-3.jpg` | Bosques de pino (recursos) | **CC0** | Wikimedia Commons — "Ancient Bristlecone Pine Forest" |
+| `pine-wood.jpg` | Textura de pino oscura (recurso) | **CC0** | Wikimedia Commons — "Pressed pine wood grain and texture close up" (Kurt Kaiser) |
 
-- Optimizadas localmente (1600×1200 y 1920×2854) para no cargar los originales.
+- Optimizadas localmente para no cargar los originales.
 - Al pasar a producción: exportar también en WebP/AVIF.
 
 ## Tipografías (locales)
