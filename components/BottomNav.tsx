@@ -27,13 +27,15 @@ export function BottomNav() {
       className="fixed inset-x-0 bottom-0 z-40 md:hidden"
       aria-label="Navegación principal"
     >
-      <div className="safe-bottom mx-4 mb-4 rounded-full border border-cream/10 bg-[#140d09]/75 px-2 backdrop-blur-md">
+      <div className="safe-bottom mx-4 mb-4 rounded-full border border-espresso/10 bg-[#f7efe0]/85 px-2 backdrop-blur-md">
         <ul className="grid grid-cols-3">
           {items.map(({ href, label, Icon, external }) => {
             const active =
               !external &&
               (href === "/" ? pathname === "/" : pathname.startsWith(href));
-            const state = active ? "text-cream" : "text-cream/45 hover:text-cream/80";
+            const state = active
+              ? "text-espresso"
+              : "text-espresso/55 hover:text-espresso/85";
 
             return (
               <li key={label}>

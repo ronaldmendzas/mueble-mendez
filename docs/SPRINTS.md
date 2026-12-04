@@ -61,6 +61,12 @@ Ejemplo: `feat(catalogo): agregar filtro por acabado`.
 - Criterios: fondo de madera en toda la página; sin desbordes en 390 px; tipografía con carácter.
 - Rama: `sprint/01b-estilo-rustico`.
 
+### Sprint 01c — Fondo de pino real ✅ (v0.2.2)
+- Objetivo: usar la **madera de pino real** del cliente como fondo de toda la página.
+- Entregables: fondo `pine-planks.jpg` a pantalla completa, tema claro, banda con foto de bosque de pino, contraste ajustado.
+- Criterios: el fondo se reconoce como pino; texto legible en 390 px y escritorio.
+- Rama: `sprint/01c-fondo-pino`.
+
 ### Sprint 02 — Inicio (v0.3.0)
 - Objetivo: landing que presente la marca y lleve al catálogo.
 - Entregables: hero con parallax, grid de categorías, destacados, franja de acabados, pie de página.
