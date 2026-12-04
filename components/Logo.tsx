@@ -4,20 +4,14 @@ export function Logo() {
   return (
     <Link
       href="/"
-      className="flex items-center gap-2.5"
+      className="flex items-center gap-3"
       aria-label="Mueblería Méndez — Inicio"
     >
-      <span className="wood-surface relative grid h-10 w-10 place-items-center rounded-md text-cream shadow-carved">
-        <span className="font-display text-xl leading-none">M</span>
-        <span className="pointer-events-none absolute inset-1 rounded-[3px] border border-cream/30" />
+      <span className="flex h-9 w-9 items-center justify-center rounded-full border border-cream/35 font-display text-base leading-none text-cream">
+        M
       </span>
-      <span className="flex flex-col leading-none">
-        <span className="font-display text-lg font-semibold tracking-wide text-espresso">
-          Mueblería
-        </span>
-        <span className="text-[0.62rem] uppercase tracking-[0.35em] text-bark">
-          Méndez
-        </span>
+      <span className="font-display text-lg tracking-wide text-cream">
+        Mueblería Méndez
       </span>
     </Link>
   );
