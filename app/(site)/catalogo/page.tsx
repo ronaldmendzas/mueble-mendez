@@ -27,14 +27,15 @@ const pillActive = "border-espresso bg-espresso text-cream";
 const pillIdle =
   "border-espresso/20 text-espresso/60 hover:border-espresso/45 hover:text-espresso";
 
-export default function CatalogoPage({
+export default async function CatalogoPage({
   searchParams,
 }: {
-  searchParams: SearchParams;
+  searchParams: Promise<SearchParams>;
 }) {
-  const categoria = first(searchParams.categoria);
-  const acabado = first(searchParams.acabado);
-  const q = first(searchParams.q).trim();
+  const params = await searchParams;
+  const categoria = first(params.categoria);
+  const acabado = first(params.acabado);
+  const q = first(params.q).trim();
 
   const activeCategory = categoria ? getCategory(categoria) : undefined;
   const activeFinish = acabado ? getFinish(acabado) : undefined;
