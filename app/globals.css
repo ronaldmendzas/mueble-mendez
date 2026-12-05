@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: #f7efe0;
+  --paper: #faf3e6;
+  --espresso: #2f2118;
+  --bark: #6b4423;
+  --wa: #25d366;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--espresso);
+  font-family: var(--font-body), system-ui, -apple-system, "Segoe UI", sans-serif;
+  background-color: #efe4d0;
+  background-image: linear-gradient(
+      180deg,
+      rgba(250, 244, 232, 0.28) 0%,
+      rgba(247, 238, 222, 0.38) 100%
+    ),
+    url("/images/textures/pine-madera.jpg");
+  background-size: cover, cover;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
+  background-attachment: fixed, fixed;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(107, 68, 35, 0.22);
+  color: #1f150f;
+}
+
+:focus-visible {
+  outline: 2px solid rgba(47, 33, 24, 0.7);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.pine-forest-band {
+  background-image: url("/images/textures/pine-forest.jpg");
+  background-size: cover;
+  background-position: center 35%;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.tilt {
+  transform-style: preserve-3d;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+  will-change: transform;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s ease,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
