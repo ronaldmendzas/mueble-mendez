@@ -19,7 +19,7 @@ const config: Config = {
         wa: "#25d366",
       },
       fontFamily: {
-        display: ["var(--font-display)", "Fraunces", "Georgia", "serif"],
+        display: ["var(--font-display)", "Bavro", "system-ui", "sans-serif"],
         body: ["var(--font-body)", "Alegreya", "Georgia", "serif"],
         sans: [
           "system-ui",

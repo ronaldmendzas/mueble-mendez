@@ -24,12 +24,6 @@ export function Header() {
               {link.label}
             </Link>
           ))}
-          <Link
-            href="/admin"
-            className="text-[0.68rem] uppercase tracking-[0.22em] text-espresso/30 transition-colors hover:text-espresso/70"
-          >
-            Admin
-          </Link>
         </nav>
 
         <a

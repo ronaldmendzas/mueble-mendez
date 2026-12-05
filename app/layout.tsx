@@ -2,13 +2,10 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import localFont from "next/font/local";
 import "./globals.css";
-import { Header } from "@/components/Header";
-import { BottomNav } from "@/components/BottomNav";
-import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { site } from "@/lib/site";
 
 const display = localFont({
-  src: "./fonts/DMSerifDisplay-Regular.woff2",
+  src: "./fonts/Bavro-Regular.woff2",
   variable: "--font-display",
   display: "swap",
   weight: "400",
@@ -48,12 +45,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="es" className={`${display.variable} ${body.variable}`}>
-      <body>
-        <Header />
-        <main className="relative z-10 pb-28 md:pb-0">{children}</main>
-        <BottomNav />
-        <WhatsAppFloat />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
