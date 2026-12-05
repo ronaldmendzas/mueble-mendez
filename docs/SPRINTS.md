@@ -67,19 +67,22 @@ Ejemplo: `feat(catalogo): agregar filtro por acabado`.
 - Criterios: el fondo se reconoce como pino; texto legible en 390 px y escritorio.
 - Rama: `sprint/01c-fondo-pino`.
 
-### Sprint 02 — Inicio (v0.3.0)
+### Sprint 02 — Inicio ✅ (v0.3.0)
 - Objetivo: landing que presente la marca y lleve al catálogo.
-- Entregables: hero con parallax, grid de categorías, destacados, franja de acabados, pie de página.
+- Entregables: hero, grid de categorías, destacados, franja de acabados, pie de página.
+- Estado: implementado (parallax sutil pendiente; el fondo de pino es fijo).
 - Rama: `sprint/02-inicio`.
 
-### Sprint 03 — Catálogo (v0.4.0)
+### Sprint 03 — Catálogo ✅ (v0.4.0)
 - Objetivo: explorar muebles y filtrar.
-- Entregables: datos semilla, tarjetas de producto, filtros por categoría y acabado, buscador, estado vacío.
+- Entregables: datos semilla (`lib/data.ts`), tarjetas de producto, filtros por categoría y acabado, buscador, estado vacío.
+- Estado: implementado.
 - Rama: `sprint/03-catalogo`.
 
-### Sprint 04 — Ficha de producto (v0.5.0)
+### Sprint 04 — Ficha de producto 🟡 (v0.5.0)
 - Objetivo: convertir interés en WhatsApp.
 - Entregables: ficha, galería, selector de acabado que cambia el color en vivo, medidas, CTA WhatsApp con mensaje prellenado, relacionados.
+- Estado: base implementada (selector de acabado en vivo, medidas, CTA y relacionados). Falta galería con fotos reales (Sprint 08).
 - Rama: `sprint/04-ficha`.
 
 ### Sprint 05 — Admin (UI) (v0.6.0)
