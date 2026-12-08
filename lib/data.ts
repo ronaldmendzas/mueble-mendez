@@ -19,6 +19,11 @@ export type Dimensions = {
   profundidad: number;
 };
 
+export type ProductImage = {
+  url: string;
+  alt: string;
+};
+
 export type Product = {
   slug: string;
   name: string;
@@ -32,6 +37,8 @@ export type Product = {
   isFeatured: boolean;
   isPublished: boolean;
   finishes: string[];
+  finishSwatches?: { slug: string; name: string; hex: string }[];
+  images?: ProductImage[];
   sortOrder: number;
 };
 

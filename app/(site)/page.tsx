@@ -2,8 +2,15 @@ import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import { FurnitureArt } from "@/components/FurnitureArt";
 import { ProductCard } from "@/components/ProductCard";
-import { categories, finishes, getFeaturedProducts } from "@/lib/data";
+import {
+  getCategories,
+  getFinishes,
+  getProducts,
+  getSiteSettings,
+} from "@/lib/catalog";
 import { waLink, waMessages } from "@/lib/site";
+
+export const dynamic = "force-dynamic";
 
 const eyebrow = "text-[0.6rem] uppercase tracking-[0.4em] text-espresso/50";
 const sectionTitle =
@@ -11,8 +18,16 @@ const sectionTitle =
 const sectionLink =
   "text-[0.62rem] uppercase tracking-[0.22em] text-espresso/45 transition-colors hover:text-espresso";
 
-export default function HomePage() {
-  const featured = getFeaturedProducts();
+export default async function HomePage() {
+  const [categories, finishes, products, settings] = await Promise.all([
+    getCategories(),
+    getFinishes(),
+    getProducts(),
+    getSiteSettings(),
+  ]);
+  const featured = products
+    .filter((product) => product.isFeatured)
+    .slice(0, 4);
 
   return (
     <div>
@@ -35,7 +50,7 @@ export default function HomePage() {
               Ver catálogo
             </Link>
             <a
-              href={waLink(waMessages.general)}
+              href={waLink(waMessages.general, settings.whatsappNumber)}
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-full border border-espresso/30 px-7 py-3.5 text-sm font-medium text-espresso transition-colors hover:border-espresso"

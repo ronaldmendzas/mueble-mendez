@@ -85,14 +85,16 @@ Ejemplo: `feat(catalogo): agregar filtro por acabado`.
 - Estado: base implementada (selector de acabado en vivo, medidas, CTA y relacionados). Falta galería con fotos reales (Sprint 08).
 - Rama: `sprint/04-ficha`.
 
-### Sprint 05 — Admin (UI) (v0.6.0)
-- Objetivo: panel para cargar casi todo (sin backend aún).
-- Entregables: formularios de producto/categoría/acabado, selección de acabados por producto, validaciones, vista previa.
+### Sprint 05 — Admin (UI) ✅ (v0.6.0)
+- Objetivo: panel para cargar casi todo.
+- Entregables: login simple por contraseña, dashboard, CRUD de categorías/acabados/productos, acabados por producto, fotos por URL, configuración del sitio (WhatsApp, horarios, redes).
+- Estado: implementado. Las escrituras usan `SUPABASE_SECRET_KEY` en el servidor.
 - Rama: `sprint/05-admin`.
 
-### Sprint 06 — Supabase (v0.7.0)
+### Sprint 06 — Supabase 🟡 (v0.7.0)
 - Objetivo: persistencia real y seguridad.
-- Entregables: schema, Auth admin, Storage de fotos, RLS, CRUD conectado.
+- Entregables: schema, Storage de fotos, RLS, CRUD conectado.
+- Estado: conexión, esquema, RLS y seed listos; el catálogo público ya lee de Supabase. No se usa Supabase Auth: el admin usa login simple por contraseña y escritura con secret key del servidor.
 - Rama: `sprint/06-supabase`.
 
 ### Sprint 07 — Pulido y deploy (v0.8.0)

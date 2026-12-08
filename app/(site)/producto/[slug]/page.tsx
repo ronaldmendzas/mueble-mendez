@@ -3,31 +3,26 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductShowcase } from "@/components/ProductShowcase";
+import { formatPrice, type Finish } from "@/lib/data";
 import {
-  formatPrice,
-  getCategory,
-  getFinish,
+  getCategories,
+  getFinishes,
   getProductBySlug,
-  getProductsByCategory,
-  products,
-  type Finish,
-} from "@/lib/data";
+  getProducts,
+  getSiteSettings,
+} from "@/lib/catalog";
 
 type ProductPageProps = {
   params: Promise<{ slug: string }>;
 };
 
-export function generateStaticParams() {
-  return products
-    .filter((product) => product.isPublished)
-    .map((product) => ({ slug: product.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
 }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getProductBySlug(slug);
   if (!product) {
     return { title: "Mueble no encontrado" };
   }
@@ -39,17 +34,32 @@ export async function generateMetadata({
 
 export default async function ProductPage({ params }: ProductPageProps) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getProductBySlug(slug);
   if (!product) {
     notFound();
   }
 
-  const category = getCategory(product.categorySlug);
+  const [categories, finishes, allProducts, settings] = await Promise.all([
+    getCategories(),
+    getFinishes(),
+    getProducts(),
+    getSiteSettings(),
+  ]);
+
+  const category = categories.find(
+    (item) => item.slug === product.categorySlug,
+  );
   const availableFinishes = product.finishes
-    .map((slug) => getFinish(slug))
+    .map((finishSlug) =>
+      finishes.find((finish) => finish.slug === finishSlug),
+    )
     .filter((finish): finish is Finish => finish !== undefined);
-  const related = getProductsByCategory(product.categorySlug)
-    .filter((item) => item.slug !== product.slug)
+  const related = allProducts
+    .filter(
+      (item) =>
+        item.categorySlug === product.categorySlug &&
+        item.slug !== product.slug,
+    )
     .slice(0, 3);
 
   return (
@@ -62,7 +72,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
       </Link>
 
       <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-14">
-        <ProductShowcase product={product} finishes={availableFinishes} />
+        <ProductShowcase
+          product={product}
+          finishes={availableFinishes}
+          whatsapp={settings.whatsappNumber}
+        />
 
         <div className="lg:pt-2">
           <p className="text-[0.6rem] uppercase tracking-[0.3em] text-espresso/45">
