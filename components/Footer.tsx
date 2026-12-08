@@ -1,11 +1,13 @@
 import Link from "next/link";
-import { categories } from "@/lib/data";
+import { getCategories } from "@/lib/catalog";
 import { site, waLink, waMessages } from "@/lib/site";
 
 const eyebrow =
   "text-[0.6rem] uppercase tracking-[0.32em] text-espresso/45";
 
-export function Footer() {
+export async function Footer({ whatsapp }: { whatsapp: string }) {
+  const categories = await getCategories();
+
   return (
     <footer className="mt-20 border-t border-espresso/15 bg-[#f7efe0]/55 pb-28 md:pb-0">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 sm:px-10 md:grid-cols-[1.4fr_1fr_1fr]">
@@ -39,7 +41,7 @@ export function Footer() {
           <p className="mt-4 text-sm text-espresso/65">{site.hours}</p>
           <p className="mt-1 text-sm text-espresso/65">{site.city}</p>
           <a
-            href={waLink(waMessages.general)}
+            href={waLink(waMessages.general, whatsapp)}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-4 inline-flex rounded-full border border-espresso/25 px-5 py-2.5 text-sm text-espresso transition-colors hover:border-espresso"

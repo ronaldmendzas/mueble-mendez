@@ -17,34 +17,76 @@ function contrastFor(hex: string): string {
 type ProductShowcaseProps = {
   product: Product;
   finishes: Finish[];
+  whatsapp: string;
 };
 
-export function ProductShowcase({ product, finishes }: ProductShowcaseProps) {
+export function ProductShowcase({
+  product,
+  finishes,
+  whatsapp,
+}: ProductShowcaseProps) {
   const [selected, setSelected] = useState(finishes[0]);
+  const [activeImage, setActiveImage] = useState(0);
 
   const color = selected?.hex ?? "#9A7448";
   const contrast = contrastFor(color);
   const dimensions = formatDimensions(product.dimensions);
+  const images = product.images ?? [];
+  const image = images[activeImage];
 
   return (
     <div>
       <div className="overflow-hidden rounded-3xl border border-espresso/10 shadow-[0_30px_60px_-45px_rgba(47,33,24,0.9)]">
-        <div className="relative">
-          <div
-            className="absolute inset-0 transition-colors duration-300"
-            style={{ backgroundColor: color }}
-          />
-          <div
-            className="relative flex aspect-[4/3] items-center justify-center p-10 transition-colors duration-300"
-            style={{ color: contrast }}
-          >
-            <FurnitureArt
-              category={product.categorySlug}
-              className="h-full w-full"
+        {image ? (
+          <div className="relative aspect-[4/3]">
+            <img
+              src={image.url}
+              alt={image.alt}
+              className="h-full w-full object-cover"
             />
           </div>
-        </div>
+        ) : (
+          <div className="relative">
+            <div
+              className="absolute inset-0 transition-colors duration-300"
+              style={{ backgroundColor: color }}
+            />
+            <div
+              className="relative flex aspect-[4/3] items-center justify-center p-10 transition-colors duration-300"
+              style={{ color: contrast }}
+            >
+              <FurnitureArt
+                category={product.categorySlug}
+                className="h-full w-full"
+              />
+            </div>
+          </div>
+        )}
       </div>
+
+      {images.length > 1 && (
+        <div className="mt-3 flex gap-2 overflow-x-auto">
+          {images.map((item, index) => (
+            <button
+              key={item.url}
+              type="button"
+              onClick={() => setActiveImage(index)}
+              aria-label={`Foto ${index + 1}`}
+              className={`h-16 w-16 shrink-0 overflow-hidden rounded-xl border transition-colors ${
+                index === activeImage
+                  ? "border-espresso"
+                  : "border-espresso/15 hover:border-espresso/40"
+              }`}
+            >
+              <img
+                src={item.url}
+                alt={item.alt}
+                className="h-full w-full object-cover"
+              />
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className="mt-5">
         <p className="text-[0.56rem] uppercase tracking-[0.3em] text-espresso/45">
@@ -83,6 +125,7 @@ export function ProductShowcase({ product, finishes }: ProductShowcaseProps) {
       <a
         href={waLink(
           waMessages.product(product.name, selected?.name, dimensions),
+          whatsapp,
         )}
         target="_blank"
         rel="noopener noreferrer"

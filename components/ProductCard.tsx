@@ -10,21 +10,42 @@ import {
 
 export function ProductCard({ product }: { product: Product }) {
   const category = getCategory(product.categorySlug);
-  const finishDots = product.finishes
-    .map((slug) => getFinish(slug))
-    .filter((finish) => finish !== undefined)
-    .slice(0, 4);
+  const swatches =
+    product.finishSwatches ??
+    product.finishes
+      .map((slug) => getFinish(slug))
+      .filter((finish) => finish !== undefined)
+      .map((finish) => ({
+        slug: finish.slug,
+        name: finish.name,
+        hex: finish.hex,
+      }));
+  const finishDots = swatches.slice(0, 4);
+  const image = product.images?.[0];
 
   return (
     <Link
       href={`/producto/${product.slug}`}
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-espresso/10 bg-paper/55 transition-colors hover:border-espresso/25"
     >
-      <div className="flex aspect-[5/4] items-center justify-center bg-cream/35 p-6 text-espresso/60">
-        <FurnitureArt
-          category={product.categorySlug}
-          className="h-full w-full transition-transform duration-300 group-hover:-translate-y-1"
-        />
+      <div
+        className={`flex aspect-[5/4] items-center justify-center bg-cream/35 ${
+          image ? "" : "p-6 text-espresso/60"
+        }`}
+      >
+        {image ? (
+          <img
+            src={image.url}
+            alt={image.alt}
+            loading="lazy"
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          <FurnitureArt
+            category={product.categorySlug}
+            className="h-full w-full transition-transform duration-300 group-hover:-translate-y-1"
+          />
+        )}
       </div>
       <div className="flex flex-1 flex-col p-5">
         {product.badge && (

@@ -12,8 +12,11 @@ export const site = {
   facebook: "",
 } as const;
 
-export function waLink(message?: string): string {
-  const base = `https://wa.me/${site.whatsapp}`;
+export function waLink(
+  message?: string,
+  number: string = site.whatsapp,
+): string {
+  const base = `https://wa.me/${number}`;
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
 

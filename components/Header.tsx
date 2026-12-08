@@ -8,7 +8,7 @@ const links = [
   { href: "/catalogo", label: "Catálogo" },
 ];
 
-export function Header() {
+export function Header({ whatsapp }: { whatsapp: string }) {
   return (
     <header className="sticky top-0 z-40 border-b border-espresso/10 bg-[#f7efe0]/75 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
@@ -27,7 +27,7 @@ export function Header() {
         </nav>
 
         <a
-          href={waLink(waMessages.general)}
+          href={waLink(waMessages.general, whatsapp)}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 rounded-full border border-wa/60 px-3.5 py-1.5 text-[0.66rem] uppercase tracking-[0.18em] text-[#0f7a39] transition-colors hover:bg-wa hover:text-white"

@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProductCard } from "@/components/ProductCard";
-import {
-  categories,
-  finishes,
-  getCategory,
-  getFinish,
-  products,
-} from "@/lib/data";
+import { getCategories, getFinishes, getProducts } from "@/lib/catalog";
 
 export const metadata: Metadata = { title: "Catálogo" };
+export const dynamic = "force-dynamic";
 
 type SearchParams = {
   categoria?: string | string[];
@@ -37,10 +32,20 @@ export default async function CatalogoPage({
   const acabado = first(params.acabado);
   const q = first(params.q).trim();
 
-  const activeCategory = categoria ? getCategory(categoria) : undefined;
-  const activeFinish = acabado ? getFinish(acabado) : undefined;
+  const [categories, finishes, allProducts] = await Promise.all([
+    getCategories(),
+    getFinishes(),
+    getProducts(),
+  ]);
 
-  const filtered = products
+  const activeCategory = categoria
+    ? categories.find((category) => category.slug === categoria)
+    : undefined;
+  const activeFinish = acabado
+    ? finishes.find((finish) => finish.slug === acabado)
+    : undefined;
+
+  const filtered = allProducts
     .filter((product) => product.isPublished)
     .filter((product) => !categoria || product.categorySlug === categoria)
     .filter((product) => !acabado || product.finishes.includes(acabado))

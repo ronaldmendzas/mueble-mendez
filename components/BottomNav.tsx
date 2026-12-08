@@ -5,19 +5,18 @@ import { usePathname } from "next/navigation";
 import { GridIcon, HomeIcon, WhatsAppIcon } from "./icons";
 import { waLink, waMessages } from "@/lib/site";
 
-const items = [
-  { href: "/", label: "Inicio", Icon: HomeIcon, external: false },
-  { href: "/catalogo", label: "Catálogo", Icon: GridIcon, external: false },
-  {
-    href: waLink(waMessages.general),
-    label: "WhatsApp",
-    Icon: WhatsAppIcon,
-    external: true,
-  },
-] as const;
-
-export function BottomNav() {
+export function BottomNav({ whatsapp }: { whatsapp: string }) {
   const pathname = usePathname();
+  const items = [
+    { href: "/", label: "Inicio", Icon: HomeIcon, external: false },
+    { href: "/catalogo", label: "Catálogo", Icon: GridIcon, external: false },
+    {
+      href: waLink(waMessages.general, whatsapp),
+      label: "WhatsApp",
+      Icon: WhatsAppIcon,
+      external: true,
+    },
+  ] as const;
 
   const base =
     "flex items-center justify-center gap-2 py-3.5 text-[0.64rem] uppercase tracking-[0.16em] transition-colors";
