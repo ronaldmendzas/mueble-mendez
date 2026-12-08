@@ -87,7 +87,7 @@ Ejemplo: `feat(catalogo): agregar filtro por acabado`.
 
 ### Sprint 05 — Admin (UI) ✅ (v0.6.0)
 - Objetivo: panel para cargar casi todo.
-- Entregables: login simple por contraseña, dashboard, CRUD de categorías/acabados/productos, acabados por producto, fotos por URL, configuración del sitio (WhatsApp, horarios, redes).
+- Entregables: login simple por contraseña, dashboard, CRUD de categorías/acabados/productos, acabados por producto, subida de fotos desde el dispositivo, configuración del sitio (WhatsApp, horarios, redes).
 - Estado: implementado. Las escrituras usan `SUPABASE_SECRET_KEY` en el servidor.
 - Rama: `sprint/05-admin`.
 
