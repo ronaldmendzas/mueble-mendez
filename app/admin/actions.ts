@@ -26,6 +26,28 @@ function bool(formData: FormData, key: string): boolean {
   return formData.get(key) === "on" || formData.get(key) === "true";
 }
 
+function imageExtension(name: string, type: string): string {
+  const fromName = name.split(".").pop()?.toLowerCase() ?? "";
+  if (fromName && fromName.length <= 5) return fromName;
+  if (type === "image/png") return "png";
+  if (type === "image/webp") return "webp";
+  if (type === "image/gif") return "gif";
+  if (type === "image/avif") return "avif";
+  if (type === "image/heic" || type === "image/heif") return "heic";
+  return "jpg";
+}
+
+const allowedImageExtensions = [
+  "jpg",
+  "jpeg",
+  "png",
+  "webp",
+  "gif",
+  "avif",
+  "heic",
+  "heif",
+];
+
 function fail(path: string, message: string): never {
   redirect(`${path}?error=${encodeURIComponent(message)}`);
 }
@@ -217,28 +239,59 @@ export async function saveProduct(formData: FormData) {
     if (error) fail("/admin/productos", error.message);
   }
 
-  const images = str(formData, "images")
-    .split("\n")
-    .map((line) => line.trim())
-    .filter(Boolean);
+  const files = formData
+    .getAll("photos")
+    .filter((entry): entry is File => entry instanceof File && entry.size > 0);
 
-  await client.from("product_images").delete().eq("product_id", productId);
-  if (images.length > 0) {
-    const { error } = await client.from("product_images").insert(
-      images.map((path, index) => ({
-        product_id: productId,
-        storage_path: path,
-        alt: name,
-        sort_order: index,
-      })),
-    );
-    if (error) fail("/admin/productos", error.message);
+  if (files.length > 0) {
+    const { count } = await client
+      .from("product_images")
+      .select("*", { count: "exact", head: true })
+      .eq("product_id", productId);
+    let sortOrder = count ?? 0;
+
+    for (const [index, file] of files.entries()) {
+      if (file.type && !file.type.startsWith("image/")) {
+        fail("/admin/productos", `El archivo ${file.name} no es una imagen`);
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        fail("/admin/productos", `La foto ${file.name} supera los 10 MB`);
+      }
+
+      const extension = imageExtension(file.name, file.type);
+      if (!allowedImageExtensions.includes(extension)) {
+        fail("/admin/productos", `Formato no permitido: ${file.name}`);
+      }
+
+      const path = `${productId}/${Date.now()}-${index}-${crypto
+        .randomUUID()
+        .slice(0, 8)}.${extension}`;
+      const buffer = await file.arrayBuffer();
+      const { error: uploadError } = await client.storage
+        .from("productos")
+        .upload(path, buffer, {
+          contentType: file.type || "image/jpeg",
+          upsert: false,
+        });
+      if (uploadError) fail("/admin/productos", uploadError.message);
+
+      const { error: imageError } = await client
+        .from("product_images")
+        .insert({
+          product_id: productId,
+          storage_path: path,
+          alt: name,
+          sort_order: sortOrder,
+        });
+      if (imageError) fail("/admin/productos", imageError.message);
+      sortOrder += 1;
+    }
   }
 
   revalidatePath("/admin/productos");
   revalidatePath("/");
   revalidatePath("/catalogo");
-  redirect("/admin/productos?ok=1");
+  redirect(`/admin/productos?edit=${productId}&ok=1`);
 }
 
 export async function deleteProduct(formData: FormData) {
@@ -254,6 +307,31 @@ export async function deleteProduct(formData: FormData) {
   revalidatePath("/");
   revalidatePath("/catalogo");
   redirect("/admin/productos?ok=1");
+}
+
+export async function deleteProductImage(formData: FormData) {
+  await requireAdmin();
+  const client = adminClientOrRedirect("/admin/productos");
+  const id = str(formData, "id");
+  const productId = str(formData, "product_id");
+  const storagePath = str(formData, "storage_path");
+
+  if (!id || !productId) {
+    redirect("/admin/productos?error=" + encodeURIComponent("Imagen inválida"));
+  }
+
+  if (storagePath && !storagePath.startsWith("http")) {
+    await client.storage.from("productos").remove([storagePath]);
+  }
+
+  const { error } = await client.from("product_images").delete().eq("id", id);
+  if (error) {
+    redirect("/admin/productos?error=" + encodeURIComponent(error.message));
+  }
+
+  revalidatePath("/admin/productos");
+  revalidatePath("/");
+  redirect(`/admin/productos?edit=${productId}&ok=1`);
 }
 
 export async function saveSettings(formData: FormData) {
