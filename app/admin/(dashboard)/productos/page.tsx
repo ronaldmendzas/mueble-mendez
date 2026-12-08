@@ -1,7 +1,11 @@
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { getAdminClient } from "@/lib/supabase-admin";
-import { deleteProduct, saveProduct } from "../../actions";
+import {
+  deleteProduct,
+  deleteProductImage,
+  saveProduct,
+} from "../../actions";
 
 type CategoryRow = { id: string; name: string };
 type FinishRow = { id: string; name: string; hex: string };
@@ -31,7 +35,7 @@ type ProductEdit = {
   is_published: boolean;
   sort_order: number;
   product_finishes: { finish_id: string; is_available: boolean }[];
-  product_images: { storage_path: string; sort_order: number }[];
+  product_images: { id: string; storage_path: string; sort_order: number }[];
 };
 
 const input =
@@ -70,7 +74,7 @@ export default async function AdminProductsPage({
     const { data } = await client
       .from("products")
       .select(
-        "id,name,slug,category_id,tagline,description,alto_cm,ancho_cm,profundidad_cm,price,badge,is_featured,is_published,sort_order,product_finishes(finish_id,is_available),product_images(storage_path,sort_order)",
+        "id,name,slug,category_id,tagline,description,alto_cm,ancho_cm,profundidad_cm,price,badge,is_featured,is_published,sort_order,product_finishes(finish_id,is_available),product_images(id,storage_path,sort_order)",
       )
       .eq("id", params.edit)
       .maybeSingle();
@@ -82,11 +86,13 @@ export default async function AdminProductsPage({
       .filter((item) => item.is_available)
       .map((item) => item.finish_id),
   );
-  const imageLines = (editing?.product_images ?? [])
+  const existingImages = (editing?.product_images ?? [])
     .slice()
-    .sort((a, b) => a.sort_order - b.sort_order)
-    .map((image) => image.storage_path)
-    .join("\n");
+    .sort((a, b) => a.sort_order - b.sort_order);
+  const imageUrl = (path: string) =>
+    path.startsWith("http")
+      ? path
+      : client.storage.from("productos").getPublicUrl(path).data.publicUrl;
 
   return (
     <section className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
@@ -287,16 +293,17 @@ export default async function AdminProductsPage({
             </div>
           </div>
           <div className="sm:col-span-2">
-            <label className={label}>Fotos (una URL o ruta por línea)</label>
-            <textarea
-              name="images"
-              rows={4}
-              defaultValue={imageLines}
-              placeholder={"https://.../foto.jpg\nproductos/ropero-aurora/frente.jpg"}
-              className={`${input} mt-1 font-mono text-xs`}
+            <label className={label}>Fotos</label>
+            <input
+              type="file"
+              name="photos"
+              accept="image/*"
+              multiple
+              className="mt-1 block w-full cursor-pointer rounded-xl border border-cream/15 bg-cream/5 px-4 py-3 text-sm text-cream/70 file:mr-3 file:rounded-full file:border-0 file:bg-cream file:px-4 file:py-2 file:text-sm file:font-medium file:text-[#1f1712]"
             />
             <p className="mt-1 text-xs text-cream/35">
-              Puedes pegar enlaces directos o rutas del bucket `productos`.
+              Puedes elegir varias fotos desde la galería o la cámara. Máximo
+              10 MB por foto.
             </p>
           </div>
           <div className="sm:col-span-2">
@@ -305,6 +312,41 @@ export default async function AdminProductsPage({
             </button>
           </div>
         </form>
+      )}
+
+      {editing && existingImages.length > 0 && (
+        <div className="mt-8">
+          <p className={label}>Fotos actuales</p>
+          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {existingImages.map((image) => (
+              <div
+                key={image.id}
+                className="overflow-hidden rounded-xl border border-cream/10 bg-cream/[0.03]"
+              >
+                <img
+                  src={imageUrl(image.storage_path)}
+                  alt=""
+                  className="aspect-square w-full object-cover"
+                />
+                <form action={deleteProductImage} className="p-2">
+                  <input type="hidden" name="id" value={image.id} />
+                  <input type="hidden" name="product_id" value={editing.id} />
+                  <input
+                    type="hidden"
+                    name="storage_path"
+                    value={image.storage_path}
+                  />
+                  <button
+                    type="submit"
+                    className="w-full text-[0.6rem] uppercase tracking-[0.2em] text-red-300/80 transition-colors hover:text-red-200"
+                  >
+                    Eliminar foto
+                  </button>
+                </form>
+              </div>
+            ))}
+          </div>
+        </div>
       )}
 
       <div className="mt-12 overflow-x-auto">
